@@ -88,6 +88,75 @@
   }
   function safeText(s) { return plain(s); }
 
+  /* ---------- Tooltip "?" (valores orientativos / conceptos) ---------- */
+  let tooltipEl = null, tooltipTimer = null;
+  function helpBtn(text, placement = "top") {
+    const id = "help-" + Math.random().toString(36).slice(2, 8);
+    return `<span class="help-wrap"><button type="button" class="help-btn" aria-describedby="${id}" aria-haspopup="true" data-help-for="${id}">?</button><div class="tooltip" id="${id}" role="tooltip" data-placement="${placement}" hidden>${esc(text)}<button class="tip-close" aria-label="Cerrar">×</button></div></span>`;
+  }
+  function initTooltips() {
+    const create = () => {
+      if (tooltipEl) return;
+      tooltipEl = document.createElement("div");
+      tooltipEl.className = "tooltip";
+      tooltipEl.setAttribute("role", "tooltip");
+      document.body.appendChild(tooltipEl);
+    };
+    const show = (btn, text, placement) => {
+      create();
+      tooltipEl.hidden = false;
+      tooltipEl.dataset.placement = placement;
+      tooltipEl.innerHTML = esc(text) + `<button class="tip-close" aria-label="Cerrar">×</button>`;
+      tooltipEl.style.left = "0"; tooltipEl.style.top = "0";
+      tooltipEl.style.visibility = "hidden"; tooltipEl.style.opacity = "0";
+      tooltipEl.style.transform = "translateY(0)";
+      const rect = btn.getBoundingClientRect();
+      const { width: tw, height: th } = tooltipEl.getBoundingClientRect();
+      let left, top, place = placement;
+      if (place === "top") { left = rect.left + rect.width / 2 - tw / 2; top = rect.top - th - 8; if (top < 8) { place = "bottom"; top = rect.bottom + 8; } }
+      if (place === "bottom") { left = rect.left + rect.width / 2 - tw / 2; top = rect.bottom + 8; if (top + th > window.innerHeight - 8) { place = "top"; top = rect.top - th - 8; } }
+      if (place === "left") { left = rect.left - tw - 8; top = rect.top + rect.height / 2 - th / 2; if (left < 8) { place = "right"; left = rect.right + 8; } }
+      if (place === "right") { left = rect.right + 8; top = rect.top + rect.height / 2 - th / 2; if (left + tw > window.innerWidth - 8) { place = "left"; left = rect.left - tw - 8; } }
+      tooltipEl.dataset.placement = place;
+      tooltipEl.style.left = left + "px"; tooltipEl.style.top = top + "px";
+      requestAnimationFrame(() => { tooltipEl.classList.add("is-visible"); });
+    };
+    const hide = () => { if (tooltipEl) { tooltipEl.classList.remove("is-visible"); tooltipEl.hidden = true; } };
+    document.body.addEventListener("mouseenter", (ev) => {
+      const btn = ev.target.closest(".help-btn");
+      if (!btn) return;
+      const text = btn.getAttribute("data-help-text");
+      const placement = btn.getAttribute("data-help-placement") || "top";
+      if (!text) return;
+      clearTimeout(tooltipTimer);
+      tooltipTimer = setTimeout(() => show(btn, text, placement), 150);
+    }, true);
+    document.body.addEventListener("mouseleave", (ev) => {
+      const btn = ev.target.closest(".help-btn");
+      if (!btn) return;
+      clearTimeout(tooltipTimer);
+      tooltipTimer = setTimeout(hide, 120);
+    }, true);
+    document.body.addEventListener("click", (ev) => {
+      const btn = ev.target.closest(".help-btn");
+      const close = ev.target.closest(".tip-close");
+      if (close) { hide(); return; }
+      if (btn) {
+        const isVisible = tooltipEl && tooltipEl.classList.contains("is-visible") && !tooltipEl.hidden;
+        if (isVisible && tooltipEl.contains(btn) === false && tooltipEl.querySelector('[aria-describedby]') !== btn) { hide(); return; }
+        if (!isVisible) {
+          const text = btn.getAttribute("data-help-text");
+          const placement = btn.getAttribute("data-help-placement") || "top";
+          if (text) show(btn, text, placement);
+        } else {
+          hide();
+        }
+      } else {
+        hide();
+      }
+    });
+  }
+
   /* ------------------------------------------------------------------ tablas */
   function resolveTable(ref) {
     if (!ref) return null;
@@ -1031,6 +1100,7 @@
     const o = opts || {};
     const tab = TABS.find((t) => t.id === id) || TABS[0];
     if (!tab) return;
+    if (tab.href) { location.href = tab.href; return; }
     activeTab = tab.id;
     $$(".tab", $("#workspace")).forEach((b) => {
       const on = b.getAttribute("data-tab") === tab.id;
@@ -1135,6 +1205,9 @@
       else if (tab.kind === "mount" && typeof tab.mount === "function") {
         try { tab.mount(panel); } catch (e) { console.error("Error montando pestaña " + tab.id, e); panel.insertAdjacentHTML("afterbegin", `<div class="callout callout-danger"><div class="callout-title">No se pudo inicializar esta sección</div><div class="callout-body"><p>${esc(e.message)}</p></div></div>`); }
       }
+      else if (tab.kind === "link") {
+        panel.hidden = true;
+      }
       else if (tab.html) {
         panel.innerHTML = tab.html;
         if (typeof tab.mount === "function") {
@@ -1154,6 +1227,7 @@
 
     bindTabs();
     bindGlobalKeys();
+    initTooltips();
     const hs = $("#head-search");
     if (hs) hs.addEventListener("click", () => selectTab("buscar", { focusSearch: true }));
 
@@ -1166,5 +1240,5 @@
     if (typeof config.onReady === "function") config.onReady();
   }
 
-  window.Norma = { init, selectTab, fmt, esc, norm, tokensOf, hl, parseNum, FAMILY };
+  window.Norma = { init, selectTab, fmt, esc, norm, tokensOf, hl, parseNum, helpBtn, FAMILY };
 })();

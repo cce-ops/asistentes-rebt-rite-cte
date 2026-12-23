@@ -31,11 +31,11 @@
     <h3>Viviendas</h3>
     <div class="field-grid">
       <label class="fld">
-        <span>Número de viviendas (n)</span>
+        <span>Número de viviendas (n)${Norma.helpBtn("Número de viviendas del edificio. Determina el coeficiente de simultaneidad de la tabla 1 de ITC-BT-10 (de 1 para n=1 hasta 15,3 para n=21; si n>21, 15,3+(n−21)·0,5). Con tarifa nocturna el coeficiente es n.")}</span>
         <input id="nViv" type="number" min="1" step="1" value="10">
       </label>
       <label class="fld">
-        <span>Potencia prevista por vivienda (W)</span>
+        <span>Potencia prevista por vivienda (W)${Norma.helpBtn("Potencia prevista media por vivienda. Electrificación básica 5.750 W; elevada 9.200 W (ITC-BT-10). Se multiplica por el coeficiente de simultaneidad (tabla 1) y por el número de viviendas.")}</span>
         <input id="potViv" type="number" min="0" step="10" value="5750">
       </label>
     </div>
@@ -70,7 +70,7 @@
     </div>
     <div class="field-grid">
       <label class="fld">
-        <span>Plazas de estacionamiento construidas (recarga VE)</span>
+        <span>Plazas de estacionamiento construidas (recarga VE)${Norma.helpBtn("Plazas de aparcamiento construidas. Para la previsión de cargas (ITC-BT-10.5.2): 3.680 W × 10 % de las plazas construidas, luego × factor de simultaneidad del esquema (0,3 con SPL; 1,0 sin SPL).")}</span>
         <input id="plazasVE" type="number" min="0" step="1" placeholder="Ej. 40">
       </label>
       <label class="fld">
@@ -195,17 +195,17 @@ ${seccion("Notas", ul(res.notas))}`;
         </select>
       </label>
       <label class="fld">
-        <span>Tensión nominal U0 (V)</span>
+        <span>Tensión nominal U0 (V)${Norma.helpBtn("Tensión nominal fase-tierra U0. Define el límite de tensión de contacto (50 V general, 24 V local conductor) y el tiempo máximo de interrupción (ITC-BT-24 tabla 1).")}</span>
         <input id="pU0" type="number" min="0" step="1" value="230">
       </label>
     </div>
     <div class="field-grid">
       <label class="fld">
-        <span id="pZsLabel">Impedancia de bucle de defecto Zs (Ω)</span>
+        <span id="pZsLabel">Impedancia de bucle de defecto Zs (Ω)${Norma.helpBtn("Impedancia de bucle de defecto Zs (TN/IT) o resistencia de toma de tierra RA (TT). Condición de corte automático: Zs·Ia ≤ U0 (TN/IT) o RA·Ia ≤ 50 V (24 V local conductor).")}</span>
         <input id="pZs" type="number" min="0" step="0,001" placeholder="Ej. 0,35">
       </label>
       <label class="fld">
-        <span>Corriente que asegura el corte Ia (A)</span>
+        <span>Corriente que asegura el corte Ia (A)${Norma.helpBtn("Intensidad Ia que asegura el corte automático del dispositivo de protección (diferencial-residual asignada o magnétotérmico). Se usa para comprobar la condición de corte.")}</span>
         <input id="pIa" type="number" min="0" step="0,1" placeholder="Ej. 160">
       </label>
     </div>
@@ -249,23 +249,21 @@ ${seccion("Notas", ul(res.notas))}`;
         </select>
       </label>
       <label class="fld">
-        <span>Resistividad del terreno ρ (Ω·m)</span>
+        <span>Resistividad del terreno ρ (Ω·m)${Norma.helpBtn("Resistividad del terreno ρ (Ω·m). Valores orientativos según ITC-BT-18 tabla 3 (ej. arcilla plástica ≈50, arena silícea 200-3.000 Ω·m). Se usa para calcular la resistencia de la toma de tierra (fórmulas tabla 5).")}</span>
         <input id="tRho" type="number" min="0" step="1" placeholder="Ej. 100">
       </label>
-    </div>
-    <div class="field-grid">
       <label class="fld">
-        <span>Longitud L (m) (pica / conductor)</span>
+        <span>Longitud L (m) (pica / conductor)${Norma.helpBtn("Longitud del electrodo o conductor enterrado. Fórmulas BT-18 tabla 5: pica vertical R = ρ/L; horizontal R = 2ρ/L; placa/malla R = 0,8·ρ/P.")}</span>
         <input id="tL" type="number" min="0" step="0,1" placeholder="Ej. 3">
       </label>
       <label class="fld">
-        <span>Perímetro P (m) (placa / malla)</span>
+        <span>Perímetro P (m) (placa / malla)${Norma.helpBtn("Perímetro de la placa o malla enterrada. Fórmula BT-18 tabla 5: R = 0,8·ρ/P.")}</span>
         <input id="tP" type="number" min="0" step="0,1" placeholder="Ej. 4">
       </label>
     </div>
     <div class="field-grid">
       <label class="fld">
-        <span>Intensidad Ia (A) para límite TT (opcional)</span>
+        <span>Intensidad Ia (A) para límite TT (opcional)${Norma.helpBtn("Intensidad Ia del diferencial-residual. Límite de tensión de contacto: RA × Ia ≤ 50 V (24 V local conductor); Rmáx = 50/Ia.")}</span>
         <input id="tIa" type="number" min="0" step="0,1" placeholder="Ej. 100">
       </label>
       <label class="fld">
@@ -292,8 +290,8 @@ ${seccion("Notas", ul(res.notas))}`;
   <p class="hint">Dada la intensidad de diseño, devuelve la sección normalizada mínima cuya intensidad admisible la cubre (valores orientativos, Cu, PVC 70 °C, circuito único, 30 °C ambiente).</p>
   <div class="field-grid">
     <label class="fld">
-      <span>Intensidad de diseño I (A)</span>
-      <input id="aI" type="number" min="0" step="0,1" placeholder="Ej. 25">
+      <span>Intensidad de diseño I (A)${Norma.helpBtn("Intensidad de diseño del circuito. Se usa para elegir la sección normalizada mínima cuya intensidad admisible (UNE 20.460-5-523) la cubra. Valores orientativos, Cu, PVC 70 °C, circuito único, 30 °C ambiente.")}</span>
+        <input id="aI" type="number" min="0" step="0,1" placeholder="Ej. 25">
     </label>
     <label class="fld">
       <span>Material</span>
@@ -437,7 +435,7 @@ ${kv([
     </label>
     <div class="field-grid">
       <label class="fld">
-        <span>Potencia prevista P (W) — según ITC-BT-10</span>
+        <span>Potencia prevista P (W) — según ITC-BT-10${Norma.helpBtn("Potencia prevista del edificio según ITC-BT-10. Se compara con el umbral del grupo BT-04 para decidir si precisa proyecto o memoria técnica de diseño.")}</span>
         <input id="docPot" type="number" min="0" step="10" placeholder="Ej. 12000">
       </label>
       <label class="fld">

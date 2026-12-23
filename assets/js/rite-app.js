@@ -38,13 +38,13 @@
         </select>
       </label>
       <label class="fld">
-        <span>Ocupantes (n.º de personas)</span>
+        <span>Ocupantes (n.º de personas)${Norma.helpBtn("N.º de personas del local. Caudal de aire exterior por persona según categoría IDA (IT 1.1.4): IDA1 20 / IDA2 12,5 / IDA3 8 / IDA4 5 dm³/s. Si se permite fumar, se duplica.")}</span>
         <input id="idaOcup" type="number" min="0" step="1" placeholder="Ej. 40">
       </label>
     </div>
     <div class="field-grid">
       <label class="fld">
-        <span>Superficie para locales no permanentes (m²)</span>
+        <span>Superficie para locales no permanentes (m²)${Norma.helpBtn("Superficie del local no permanente (reuniones ocasionales). Caudal por superficie según IDA: IDA2 0,83 / IDA3 0,55 / IDA4 0,28 dm³/s·m²; IDA1 no aplicable. Se adopta el mayor de ocupación y superficie.")}</span>
         <input id="idaM2" type="number" min="0" step="1" placeholder="Ej. 60">
       </label>
       <label class="fld">
@@ -128,13 +128,13 @@ ${kv([
         </select>
       </label>
       <label class="fld">
-        <span>Temperatura (°C)</span>
+        <span>Temperatura (°C)${Norma.helpBtn("Temperatura del aire medida. Rango confort verano: 23–25 °C; invierno: 21–23 °C (IT 1.2.3). Con energía convencional (IT 3.8): ≤ 21 °C calefacción, ≥ 26 °C refrigeración.")}</span>
         <input id="cfTemp" type="number" min="-10" max="50" step="0,1" placeholder="Ej. 24">
       </label>
     </div>
     <div class="field-grid">
       <label class="fld">
-        <span>Humedad relativa (%)</span>
+        <span>Humedad relativa (%)${Norma.helpBtn("Humedad relativa medida. Rango confort verano: 45–60 % HR; invierno: 40–50 % HR (IT 1.2.3). Con energía convencional: HR 30–70 %.")}</span>
         <input id="cfRh" type="number" min="0" max="100" step="1" placeholder="Ej. 50">
       </label>
       <label class="fld">
@@ -209,7 +209,7 @@ ${kv([
         </select>
       </label>
       <label class="fld">
-        <span>Potencia instalada (kW)</span>
+        <span>Potencia instalada (kW)${Norma.helpBtn("Potencia instalada de la instalación térmica (kW). Umbral de 70 kW para inspección energética periódica cada 4 años (ITE 4) y para referencia de eficiencia energética.")}</span>
         <input id="efPot" type="number" min="0" step="1" placeholder="Ej. 120">
       </label>
     </div>
@@ -218,7 +218,7 @@ ${kv([
       <label class="check-inline"><input type="checkbox" id="efCalorResidual"> Aprovecha calor residual</label>
     </div>
     <label class="fld">
-      <span>Ratio potencia resistencia / compresor (efecto Joule, opcional)</span>
+      <span>Ratio potencia resistencia / compresor (efecto Joule, opcional)${Norma.helpBtn("Ratio entre la potencia de la resistencia y la del compresor en calefacción por efecto Joule centralizada. Admisible si ≤ 1,2, o si se cubre ≥ 2/3 anual con renovable/residual con auxiliar eléctrico, o hay almacenamiento suficiente en horas valle (IT 1.2.4.7.1).")}</span>
       <input id="efJoule" type="number" min="0" step="0,01" placeholder="Ej. 1,0">
     </label>
     <div class="btn-row">
@@ -350,13 +350,13 @@ ${kv([
         </select>
       </label>
       <label class="fld">
-        <span>Potencia del generador (kW)</span>
+        <span>Potencia del generador (kW)${Norma.helpBtn("Potencia del generador térmico (kW). Umbral de 70 kW: sistemas de calefacción/ventilación/ACS con generador > 70 kW precisan inspección energética cada 4 años (ITE 4); > 15 años y > 70 kW → inspección completa.")}</span>
         <input id="insPot" type="number" min="0" step="1" placeholder="Ej. 85">
       </label>
     </div>
     <div class="field-grid">
       <label class="fld">
-        <span>Años desde el primer certificado</span>
+        <span>Años desde el primer certificado${Norma.helpBtn("Años transcurridos desde el primer certificado de la instalación. Se usa para determinar si es necesaria la inspección completa a los 15 años (potencia > 70 kW, ITE 4).")}</span>
         <input id="insAnos" type="number" min="0" step="1" placeholder="Ej. 18">
       </label>
       <label class="fld">
@@ -425,13 +425,13 @@ ${r.inspeccion15 ? `<p class="case-retry">Además, al superar 15 años y > 70 kW
         </select>
       </label>
       <label class="fld">
-        <span>Presión de trabajo máxima efectiva (bar)</span>
+        <span>Presión de trabajo máxima efectiva (bar)${Norma.helpBtn("Presión de trabajo máxima efectiva del circuito (bar). Presión de prueba: circuito cerrado agua Ts ≤ 100 °C → 1,5 × Pmax, mínimo 6 bar; ACS → 2 × Pmax, mínimo 6 bar; solar primario → 1,5 × Pmax, mínimo 3 bar (ITE 2).")}</span>
         <input id="presPmax" type="number" min="0" step="0,1" placeholder="Ej. 3">
       </label>
     </div>
     <div class="field-grid">
       <label class="fld">
-        <span>Temperatura (°C) — referencia</span>
+        <span>Temperatura (°C) — referencia${Norma.helpBtn("Temperatura de servicio del circuito (°C). Circuito cerrado de agua: Ts ≤ 100 °C para aplicar 1,5 × Pmax. Ensayo preliminar de fugas a baja presión antes de la prueba de presión.")}</span>
         <input id="presTemp" type="number" min="-20" max="120" step="1" placeholder="Ej. 90">
       </label>
       <label class="fld">

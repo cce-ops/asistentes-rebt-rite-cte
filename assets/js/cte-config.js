@@ -39,7 +39,8 @@ const CTE_CONFIG = {
     { id: "cuestionario", label: "Cuestionario", kind: "cuestionario" },
     { id: "checklist", label: "Checklist", kind: "checklist" },
     { id: "normativa", label: "Normativa", kind: "normativa" },
-    { id: "buscar", label: "Buscar", kind: "buscar" }
+    { id: "buscar", label: "Buscar", kind: "buscar" },
+    { id: "incendios", label: "Incendios", kind: "link", href: "incendios.html" }
   ],
   guide: [],
   tables: [],

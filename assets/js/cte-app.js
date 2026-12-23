@@ -90,7 +90,7 @@
   <form id="formSiSector" class="card form-card" autocomplete="off">
     <h2>Superficie de sector (DB-SI SI1)</h2>
     <label class="fld">
-      <span>Uso</span>
+      <span>Uso${Norma.helpBtn("Uso del sector según DB-SI SI1 tabla 1.1: determina la superficie máxima de sector (2.500 m² general, 4.000 m² docente >1 planta, 1.500 m² hospitalario hospitalización, etc.) y puede duplicarse con extinción automática.")}</span>
       <select id="siUso">
         <option value="Residencial vivienda">Residencial vivienda</option>
         <option value="Administrativo">Administrativo</option>
@@ -102,7 +102,7 @@
       </select>
     </label>
     <label class="fld">
-      <span>¿Extinción automática?</span>
+      <span>¿Extinción automática?${Norma.helpBtn("Si el sector cuenta con instalación automática de extinción (rociadores). Duplica la superficie máxima de sector (nota 2 de DB-SI SI1 1.1) y aumenta +25 % los recorridos de evacuación.")}</span>
       <input type="checkbox" id="siExt">
     </label>
     <div class="btn-row">
@@ -172,11 +172,11 @@
     <h2>Rampa (DB-SUA)</h2>
     <div class="field-grid">
       <label class="fld">
-        <span>Longitud (m)</span>
+        <span>Longitud (m)${Norma.helpBtn("Longitud de la rampa (m). DB-SUA: pendiente máxima accesible 10 % si longitud < 3 m, 8 % si < 6 m, 6 % si ≥ 6 m; longitud máxima del tramo accesible 9 m; ancho ≥ 1,20 m. Pendiente máxima general 12 %.")}</span>
         <input id="ruL" type="number" min="0" step="0,1" placeholder="Ej. 5">
       </label>
       <label class="fld">
-        <span>Pendiente (%)</span>
+        <span>Pendiente (%)${Norma.helpBtn("Pendiente de la rampa (%). Pendiente > 4 % se considera rampa. Accesible: 10 % (< 3 m), 8 % (< 6 m), 6 % (≥ 6 m). Vía de aparcamiento peatonal no accesible: máx. 16 %. Transversal accesible ≤ 2 %.")}</span>
         <input id="ruP" type="number" min="0" step="0,1" placeholder="Ej. 7">
       </label>
     </div>
@@ -199,7 +199,7 @@
     </select>
   </label>
   <label class="fld">
-    <span>N.º unidades / plazas</span>
+    <span>N.º unidades / plazas${Norma.helpBtn("N.º de viviendas o plazas de aparcamiento. DB-SUA SUA9: viviendas accesibles 5–50→1, 51–100→2, 101–150→4, 151–200→6, >200→8 y +1 por cada 50. Aparcamiento: 1 plaza accesible por cada 33 plazas o fracción.")}</span>
     <input id="suaN" type="number" min="0" step="1" placeholder="Ej. 120">
   </label>
   <div class="btn-row">
@@ -239,7 +239,7 @@
         </select>
       </label>
       <label class="fld">
-        <span>Zona climática</span>
+        <span>Zona climática${Norma.helpBtn("Zona climática de invierno α / A / B / C / D / E. Define los límites de Cep (HE0), transmitancia Ulim (HE1) y otros valores del DB-HE.")}</span>
         <select id="h0Zona">
           <option value="α">α</option><option value="A">A</option><option value="B">B</option>
           <option value="C" selected>C</option><option value="D">D</option><option value="E">E</option>
@@ -255,7 +255,7 @@
         </select>
       </label>
       <label class="fld">
-        <span>CFI (no residencial, W/m²)</span>
+        <span>CFI (no residencial, W/m²)${Norma.helpBtn("Coeficiente de Finamiento Interior (W/m²), usado solo en no residencial para Cep,nren = base + 8·CFI y Cep,tot = base + 9·CFI (HE0). Clases: baja <6, media 6–9, alta 9–12, muy alta ≥12.")}</span>
         <input id="h0Cfi" type="number" min="0" step="1" placeholder="Ej. 6">
       </label>
     </div>
@@ -274,7 +274,7 @@
     <h2>HE4 · Renovable ACS</h2>
     <div class="field-grid">
       <label class="fld">
-        <span>Demanda ACS (l/día)</span>
+        <span>Demanda ACS (l/día)${Norma.helpBtn("Demanda diaria de Agua Caliente Sanitaria (l/día). Mínimo renovable: 70 % general, reducible a 60 % si la demanda es < 5.000 l/d (HE4). Ámbito: demanda > 100 l/d en edificio nuevo.")}</span>
         <input id="h4Dem" type="number" min="0" step="10" placeholder="Ej. 200">
       </label>
       <label class="fld">
@@ -307,13 +307,13 @@
         </select>
       </label>
       <label class="fld">
-        <span>N.º plazas aparcamiento</span>
+        <span>N.º plazas aparcamiento${Norma.helpBtn("N.º total de plazas de aparcamiento. HE6: no residencial requiere ≥ 20 % de plazas con estación y 1 estación por cada 40 plazas o fracción; AGE o ente público 1 por cada 20 plazas; 1 estación por cada 5 plazas accesibles (cuenta para el general).")}</span>
         <input id="h6P" type="number" min="0" step="1" placeholder="Ej. 120">
       </label>
     </div>
     <div class="field-grid">
       <label class="fld">
-        <span>Plazas accesibles</span>
+        <span>Plazas accesibles${Norma.helpBtn("N.º de plazas de aparcamiento accesibles. HE6: 1 estación de recarga por cada 5 plazas accesibles, contabilizada dentro del requisito general.")}</span>
         <input id="h6Pa" type="number" min="0" step="1" placeholder="Ej. 6">
       </label>
     </div>
@@ -353,7 +353,7 @@
   <form id="formHs3" class="card form-card" autocomplete="off">
     <h2>HS3 · Ventilación</h2>
     <label class="fld">
-      <span>N.º dormitorios</span>
+      <span>N.º dormitorios${Norma.helpBtn("N.º de dormitorios de la vivienda. Caudales de extracción según HS3 tabla 2.1: 0–1 dormitorio → total mín. 12 l/s; 2 dormitorios → 24 l/s; ≥ 3 dormitorios → 33 l/s. Cocina: extractor ≥ 50 l/s independiente.")}</span>
       <select id="hs3Dorm">
         <option value="0-1">0–1</option><option value="2" selected>2</option><option value="≥3">≥ 3</option>
       </select>
@@ -378,7 +378,7 @@
         </select>
       </label>
       <label class="fld">
-        <span>Nivel medido (Bq/m³)</span>
+        <span>Nivel medido (Bq/m³)${Norma.helpBtn("Nivel de radón medido (Bq/m³). Nivel de referencia 300 Bq/m³ (HS6). Zona I: barrera o cámara de aire ventilada. Zona II: barrera + contención ventilada o depresurización. 1–2 × ref → medidas Zona I; > 2 × ref → medidas Zona II.")}</span>
         <input id="hs6Nivel" type="number" min="0" step="1" placeholder="Ej. 350">
       </label>
     </div>
