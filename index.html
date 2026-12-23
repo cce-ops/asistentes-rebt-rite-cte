@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cuaderno técnico · Selector de normativas</title>
+<meta name="description" content="Asistentes personales de normativa técnica: REBT, RITE y CTE. Herramientas de cálculo, guías, tablas, casos y cuestionarios. Sin API key.">
+<link rel="stylesheet" href="assets/css/app.css">
+<link rel="manifest" href="manifest.webmanifest">
+</head>
+<body>
+<a class="skip-link" href="#app">Saltar al contenido</a>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="head-brand" href="#" aria-label="Cuaderno técnico">
+      <span class="brand-glyph" aria-hidden="true">§</span>
+      <span class="brand-text"><span class="brand-kicker">Asistentes normativos</span><span class="brand-name">Cuaderno técnico</span></span>
+    </a>
+    <div class="head-current"><span class="dot" aria-hidden="true"></span><strong>INICIO</strong><span class="head-sep">/</span><span class="head-desc">Selecciona una normativa</span></div>
+    <div class="head-actions">
+      <button type="button" class="head-link" onclick="location.hash='buscar'" style="color:#d8d3c7">Buscar <kbd>/</kbd></button>
+    </div>
+  </div>
+</header>
+
+<div class="landing" id="app">
+  <section class="landing-hero">
+    <div class="wrap landing-hero-inner">
+      <div>
+        <p class="landing-kicker">Asistentes personales de normativa técnica</p>
+        <h1>REBT · RITE · CTE</h1>
+        <p class="landing-lede">Guías de referencia, calculadoras, tablas explorables, casos corregidos, cuestionarios y listas de comprobación. Todo funciona en tu navegador, sin conexión, sin claves de API y sin cookies.</p>
+        <div class="hero-normas">
+          <span>RD 842/2002 · REBT</span>
+          <span>RD 1027/2007 · RITE</span>
+          <span>RD 314/2006 · CTE</span>
+        </div>
+      </div>
+      <aside class="landing-hero-side">
+        <p><strong>Para qué sirve:</strong> repasar criterios, comprobar cálculos y preparar documentación de instalaciones eléctricas, térmicas y de edificación.</p>
+        <p><strong>Cómo usarlo:</strong> elige una normativa, recorre sus pestañas y usa el buscador global para saltar a cualquier tabla, caso o pregunta.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="landing-section">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2>Elige una normativa</h2>
+          <p>Cada asistente abre solo su propio espacio de trabajo con pestañas, para no saturar una única página.</p>
+        </div>
+      </div>
+
+      <div class="selector-grid">
+        <a class="sel-card" href="rebt.html" style="--cc:#b45309;--cstrong:#8a3f06;--csoft:#fdf0d8;--cline:#ecc98f">
+          <div class="sel-top">
+            <span class="sel-index">01</span>
+            <span class="sel-tag">Electricidad BT</span>
+          </div>
+          <span class="sel-acronym">REBT</span>
+          <h3>Instalaciones eléctricas de baja tensión</h3>
+          <p>Previsión de cargas (ITC-BT-10), cuadro general (BT-17/BT-25), protecciones y puesta a tierra (BT-24/BT-18), documentación (BT-04), inspecciones (BT-05), bañera/ducha (BT-27) y recarga VE (BT-52).</p>
+          <ul class="sel-list">
+            <li>Cargas, cuadro, ICP/IGA y diferenciales</li>
+            <li>Corte automático Zs·Ia y resistencia de tierra</li>
+            <li>Proyecto vs memoria técnica (grupos BT-04)</li>
+            <li>Escalones de recarga VE (tabla BT-52)</li>
+            <li>Guía, tablas, casos, cuestionario y checklist</li>
+          </ul>
+          <div class="sel-cta"><span>Abrir asistente REBT</span><span aria-hidden="true">→</span></div>
+          <div class="sel-foot"><span>RD 842/2002</span><span>ITC-BT-01 a BT-52</span></div>
+        </a>
+
+        <a class="sel-card" href="rite.html" style="--cc:#0e7490;--cstrong:#0b5c73;--csoft:#e0f4f8;--cline:#97d4e1">
+          <div class="sel-top">
+            <span class="sel-index">02</span>
+            <span class="sel-tag">Instalaciones térmicas</span>
+          </div>
+          <span class="sel-acronym">RITE</span>
+          <h3>Instalaciones térmicas en los edificios</h3>
+          <p>IDA y calidad del aire interior, confort térmico, eficiencia energética, mantenimiento, inspecciones, prueba de presión IT 2, tablas y buscador, casos y cuestionario.</p>
+          <ul class="sel-list">
+            <li>Caudales IDA por ocupación y categoría</li>
+            <td>Comfort verano/invierno y RH</td>
+            <li>Límites de energía convencional y renovables</li>
+            <li>Mantenimiento (tabla 3.1) e inspecciones IT 4</li>
+            <li>Prueba de presión circuitos de agua (IT 2)</li>
+          </ul>
+          <div class="sel-cta"><span>Abrir asistente RITE</span><span aria-hidden="true">→</span></div>
+          <div class="sel-foot"><span>RD 1027/2007</span><span>ITC modificadas</span></div>
+        </a>
+
+        <a class="sel-card" href="cte.html" style="--cc:#4338ca;--cstrong:#342ba3;--csoft:#e9e7fb;--cline:#b9b3ef">
+          <div class="sel-top">
+            <span class="sel-index">03</span>
+            <span class="sel-tag">Código Técnico</span>
+          </div>
+          <span class="sel-acronym">CTE</span>
+          <h3>Código Técnico de la Edificación</h3>
+          <p>Ruta de aplicación, DB-SI (incendios), DB-SUA (accesibilidad), DB-HE (ahorro energía), DB-HS (salubridad), tablas, casos corregidos y cuestionario.</p>
+          <ul class="sel-list">
+            <li>Sectores, riesgo, evacuación y PCI</li>
+            <li>Rampas, escaleras y accesibilidad</li>
+            <li>HE0, HE1-HE6 y VEEI de iluminación</li>
+            <li>HS3 ventilación y HS6 radón</li>
+            <li>RD 450/2022 y RD 164/2025 (DB-SI / RSCIEI)</li>
+          </ul>
+          <div class="sel-cta"><span>Abrir asistente CTE</span><span aria-hidden="true">→</span></div>
+          <div class="sel-foot"><span>RD 314/2006</span><span>DB map / actualizaciones</span></div>
+        </a>
+      </div>
+
+      <div class="feature-band">
+        <div>
+          <span class="fb-ico">Sin API key</span>
+          <strong>Cálculos en el cliente</strong>
+          <p>Todo se ejecuta en tu navegador. No hay servidores, claves ni uso de datos personales.</p>
+        </div>
+        <div>
+          <span class="fb-ico">Sin instalación</span>
+          <strong>HTML estático</strong>
+          <p>Un solo archivo HTML por asistente más CSS/JS locales. Abre directamente o publícalo gratis.</p>
+        </div>
+        <div>
+          <span class="fb-ico">PWA</span>
+          <strong>Sin conexión</strong>
+          <p>Manifest y service worker: funciona sin red una vez cargado la primera vez.</p>
+        </div>
+        <div>
+          <span class="fb-ico">Imprimir</span>
+          <strong>Listo para PDF</strong>
+          <p>Hoja de estilo de impresión que despliega todos los detalles para guardar como PDF.</p>
+        </div>
+      </div>
+
+      <div class="how-grid">
+        <div class="how-card">
+          <span class="how-n">1</span>
+          <strong>Elige la normativa</strong>
+          <p>REBT, RITE o CTE desde esta página o desde el menú interno de cada asistente.</p>
+        </div>
+        <div class="how-card">
+          <span class="how-n">2</span>
+          <strong>Recorre las pestañas</strong>
+          <p>Cada asistente organiza guía, calculadoras, tablas, casos, cuestionario y checklist en pestañas independientes.</p>
+        </div>
+        <div class="how-card">
+          <span class="how-n">3</span>
+          <strong>Busca y comprueba</strong>
+          <p>Pulsa <kbd>/</kbd> para buscar en guía, tablas, casos y cuestionario, o imprime la vista para anexar a tu expediente.</p>
+        </div>
+      </div>
+
+      <div class="landing-host">
+        <div>
+          <h2>Publicar gratis (sin servidor propio)</h2>
+          <p>Sube el repositorio a GitHub y actívalo con GitHub Pages. También funciona en Cloudflare Pages, Netlify o Vercel. Es solo HTML/CSS/JS: no hay build, ni backend, ni base de datos.</p>
+          <p>Lee el <code>README.md</code> del repositorio para los pasos de publicación y el descargo de responsabilidad.</p>
+        </div>
+        <div class="host-options">
+          <div class="host-opt"><strong>GitHub Pages</strong><span>Gratis, repositorio público o privado (con Pro), dominio personalizado.</span></div>
+          <div class="host-opt"><strong>Cloudflare Pages</strong><span>Despliegue continuo desde GitHub, muy rápido y sin coste.</span></div>
+          <div class="host-opt"><strong>Netlify / Vercel</strong><span>Drop de carpeta o conexión con Git; entorno preview incluido.</span></div>
+          <div class="host-opt"><strong>Cualquier hosting estático</strong><span>Sube los archivos a cualquier servidor web; funciona también en file://.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-foot landing-foot">
+    <div class="wrap foot-grid">
+      <div class="foot-brand">
+        <span class="brand-glyph small" aria-hidden="true">§</span>
+        <div>
+          <strong>Cuaderno técnico · asistentes REBT · RITE · CTE</strong>
+          <p>Herramientas personales de apoyo técnico y didáctico. No sustituyen al proyecto, memoria o certificado firmado por técnico competente, ni a la interpretación de la Administración.</p>
+        </div>
+      </div>
+      <div class="foot-links">
+        <a href="rebt.html">REBT · baja tensión</a>
+        <a href="rite.html">RITE · instalaciones térmicas</a>
+        <a href="cte.html">CTE · código técnico edificación</a>
+      </div>
+    </div>
+    <div class="wrap foot-base">
+      <span>Sin API keys · datos solo en tu navegador</span>
+      <span>Uso personal</span>
+    </div>
+  </footer>
+</div>
+
+<script src="assets/js/core.js"></script>
+<script>
+Norma.init({
+  id: "landing",
+  title: "Cuaderno técnico · Selector de normativas",
+  description: "Selector de asistentes REBT, RITE y CTE. Herramientas de cálculo, guías, tablas, casos y cuestionarios. Sin API key.",
+  badge: "Selector",
+  short: "Asistentes normativos",
+  footerNote: "Herramientas personales de apoyo técnico y didáctico. Uso personal.",
+  tabs: [
+    { id: "buscar", label: "Buscar", kind: "buscar" }
+  ],
+  searchExtra: [
+    { tipo: "Asistente", titulo: "Asistente REBT — RD 842/2002 e ITC-BT", contexto: "abrir rebt.html", texto: "Previsión de cargas (ITC-BT-10), cuadro general (BT-17/BT-25), protecciones y puesta a tierra (BT-24/BT-18), documentación (BT-04), inspecciones (BT-05), bañera y ducha (BT-27), recarga VE (BT-52), guía, tablas, casos, cuestionario y checklist.", tab: "normativa", selector: "a[href='rebt.html']", ref: "rebt" },
+    { tipo: "Asistente", titulo: "Asistente RITE — RD 1027/2007", contexto: "abrir rite.html", texto: "IDA y calidad del aire interior, confort térmico, eficiencia energética, mantenimiento (tabla 3.1), inspecciones IT 4, prueba de presión IT 2, tablas, casos, cuestionario y checklist.", tab: "normativa", selector: "a[href='rite.html']", ref: "rite" },
+    { tipo: "Asistente", titulo: "Asistente CTE — RD 314/2006", contexto: "abrir cte.html", texto: "Ruta de aplicación, DB-SI (incendios), DB-SUA (accesibilidad), DB-HE (ahorro energía), DB-HS (salubridad), DB-SE/HR, tablas, casos, cuestionario y checklist.", tab: "normativa", selector: "a[href='cte.html']", ref: "cte" }
+  ]
+});
+</script>
+</body>
+</html>
