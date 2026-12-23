@@ -660,6 +660,29 @@ details[open] > summary .chev { transform: rotate(180deg); background: var(--acc
 .landing-host h2 { font-size: clamp(1.6rem, 2.7vw, 2.2rem); margin-bottom: .5rem; }
 .landing-host p { font-size: .9rem; color: var(--muted); line-height: 1.6; }
 .landing-host p + p { margin-top: .5rem; }
+
+/* =========================================================================
+   Acceso rápido a las normativas (landing)
+   ========================================================================= */
+.landing-quick { margin-top: clamp(2.6rem, 6vw, 4.5rem); }
+.landing-quick .wrap { max-width: var(--wrap); margin-inline: auto; padding-inline: clamp(16px, 3.2vw, 34px); }
+.quick-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 1rem; }
+.quick-card {
+  display: flex; align-items: center; gap: 1rem; background: var(--card);
+  border: 1px solid var(--line); border-left: 4px solid var(--cc); border-radius: 14px;
+  padding: 1rem 1.15rem; text-decoration: none; color: var(--ink); box-shadow: var(--shadow);
+  transition: transform .15s ease, border-color .15s ease;
+}
+.quick-card:hover { transform: translateY(-2px); border-color: var(--cc); }
+.quick-card .brand-glyph {
+  display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 9px;
+  background: var(--cc); color: #fff; font-family: var(--serif); font-size: 1.1rem; font-weight: 700; line-height: 1; flex: 0 0 auto;
+}
+.quick-card > div { min-width: 0; }
+.quick-card strong { display: block; font-family: var(--serif); font-size: 1.15rem; letter-spacing: -.01em; }
+.quick-card span:last-child { flex: 0 0 auto; font-size: 1.3rem; color: var(--cc); }
+.quick-card > div span { display: block; font-size: .82rem; color: var(--muted); margin-top: .15rem; }
+
 .host-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem; }
 .host-opt { border: 1px solid var(--line); border-radius: 12px; padding: .65rem .75rem; background: var(--card-2); }
 .host-opt strong { display: block; font-family: var(--serif); font-size: 1rem; }
@@ -686,6 +709,7 @@ details[open] > summary .chev { transform: rotate(180deg); background: var(--acc
   .calc-layout, .calc-layout.wide-form { grid-template-columns: 1fr; }
   .normativa-grid { grid-template-columns: 1fr; }
   .landing-host { grid-template-columns: 1fr; }
+  .quick-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 760px) {
   :root { --head-h: 58px; --tab-h: 47px; }
@@ -748,6 +772,7 @@ details[open] > summary .chev { transform: rotate(180deg); background: var(--acc
   .landing-hero h1 { font-size: clamp(2.35rem, 12vw, 3.3rem); }
   .landing-section { padding-top: 2.3rem; }
   .head-current .head-sep, .head-current .head-desc { display: none; }
+  .quick-grid { grid-template-columns: 1fr; }
 }
 
 /* ---------- impresión ---------- */

@@ -44,6 +44,38 @@
     </div>
   </section>
 
+  <section class="landing-quick">
+    <div class="wrap">
+      <p class="eyebrow">Acceso directo</p>
+      <div class="quick-grid">
+        <a class="quick-card" href="rebt.html" style="--cc:#b45309">
+          <span class="brand-glyph" aria-hidden="true">§</span>
+          <div>
+            <strong>REBT</strong>
+            <span>Instalaciones eléctricas de baja tensión · RD 842/2002 e ITC-BT</span>
+          </div>
+          <span>→</span>
+        </a>
+        <a class="quick-card" href="rite.html" style="--cc:#0e7490">
+          <span class="brand-glyph" aria-hidden="true">§</span>
+          <div>
+            <strong>RITE</strong>
+            <span>Instalaciones térmicas en los edificios · RD 1027/2007</span>
+          </div>
+          <span>→</span>
+        </a>
+        <a class="quick-card" href="cte.html" style="--cc:#4338ca">
+          <span class="brand-glyph" aria-hidden="true">§</span>
+          <div>
+            <strong>CTE</strong>
+            <span>Código Técnico de la Edificación · RD 314/2006</span>
+          </div>
+          <span>→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
   <section class="landing-section">
     <div class="wrap">
       <div class="section-head">
@@ -204,9 +236,9 @@ Norma.init({
     { id: "buscar", label: "Buscar", kind: "buscar" }
   ],
   searchExtra: [
-    { tipo: "Asistente", titulo: "Asistente REBT — RD 842/2002 e ITC-BT", contexto: "abrir rebt.html", texto: "Previsión de cargas (ITC-BT-10), cuadro general (BT-17/BT-25), protecciones y puesta a tierra (BT-24/BT-18), documentación (BT-04), inspecciones (BT-05), bañera y ducha (BT-27), recarga VE (BT-52), guía, tablas, casos, cuestionario y checklist.", tab: "normativa", selector: "a[href='rebt.html']", ref: "rebt" },
-    { tipo: "Asistente", titulo: "Asistente RITE — RD 1027/2007", contexto: "abrir rite.html", texto: "IDA y calidad del aire interior, confort térmico, eficiencia energética, mantenimiento (tabla 3.1), inspecciones IT 4, prueba de presión IT 2, tablas, casos, cuestionario y checklist.", tab: "normativa", selector: "a[href='rite.html']", ref: "rite" },
-    { tipo: "Asistente", titulo: "Asistente CTE — RD 314/2006", contexto: "abrir cte.html", texto: "Ruta de aplicación, DB-SI (incendios), DB-SUA (accesibilidad), DB-HE (ahorro energía), DB-HS (salubridad), DB-SE/HR, tablas, casos, cuestionario y checklist.", tab: "normativa", selector: "a[href='cte.html']", ref: "cte" }
+    { tipo: "Asistente", titulo: "Asistente REBT — RD 842/2002 e ITC-BT", contexto: "abrir rebt.html", texto: "Previsión de cargas (ITC-BT-10), cuadro general (BT-17/BT-25), protecciones y puesta a tierra (BT-24/BT-18), documentación (BT-04), inspecciones (BT-05), bañera y ducha (BT-27), recarga VE (BT-52), guía, tablas, casos, cuestionario y checklist.", file: "rebt.html", subtab: "guia", ref: "rebt" },
+    { tipo: "Asistente", titulo: "Asistente RITE — RD 1027/2007", contexto: "abrir rite.html", texto: "IDA y calidad del aire interior, confort térmico, eficiencia energética, mantenimiento (tabla 3.1), inspecciones IT 4, prueba de presión IT 2, tablas, casos, cuestionario y checklist.", file: "rite.html", subtab: "guia", ref: "rite" },
+    { tipo: "Asistente", titulo: "Asistente CTE — RD 314/2006", contexto: "abrir cte.html", texto: "Ruta de aplicación, DB-SI (incendios), DB-SUA (accesibilidad), DB-HE (ahorro energía), DB-HS (salubridad), DB-SE/HR, tablas, casos, cuestionario y checklist.", file: "cte.html", subtab: "guia", ref: "cte" }
   ]
 });
 </script>

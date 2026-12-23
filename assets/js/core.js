@@ -940,6 +940,11 @@
   }
 
   function jumpToResult(r) {
+    // Navegación a archivo externo (ej. landing → asistente)
+    if (r.file) {
+      location.href = r.file + (r.subtab ? "#" + r.subtab : "");
+      return;
+    }
     selectTab(r.tab, { updateHash: true, scrollTop: false });
     requestAnimationFrame(() => requestAnimationFrame(() => {
       let target = null;
