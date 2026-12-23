@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asistente RITE · RD 1027/2007</title>
+<meta name="description" content="Cuaderno técnico RITE: IDA, confort, eficiencia, mantenimiento, inspecciones IT 4, prueba de presión IT 2, tablas, casos y cuestionario. Sin API key.">
+<link rel="stylesheet" href="assets/css/app.css">
+<link rel="manifest" href="manifest.webmanifest">
+</head>
+<body data-norma="rite">
+<a class="skip-link" href="#app">Saltar al contenido</a>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="head-brand" href="index.html" aria-label="Volver al selector de normativas">
+      <span class="brand-glyph" aria-hidden="true">§</span>
+      <span class="brand-text"><span class="brand-kicker">Asistentes normativos</span><span class="brand-name">Cuaderno técnico</span></span>
+    </a>
+    <div class="head-current"><span class="dot" aria-hidden="true"></span><strong>RITE</strong><span class="head-sep">/</span><span class="head-desc">Instalaciones térmicas en los edificios</span></div>
+    <div class="head-actions">
+      <a class="head-link" href="index.html">Normativas</a>
+      <button type="button" class="head-search" id="head-search" aria-label="Abrir buscador global"><span aria-hidden="true">⌕</span> Buscar <kbd>/</kbd></button>
+    </div>
+  </div>
+</header>
+
+<div id="app"></div>
+
+<footer class="site-foot">
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <span class="brand-glyph small" aria-hidden="true">§</span>
+      <div>
+        <strong>Cuaderno técnico · RITE</strong>
+        <p>Datos extraídos del Reglamento de Instalaciones Térmicas (RD 1027/2007 mod. RD 238/2013 y RD 178/2021). Uso personal; no sustituye al proyecto firmado por técnico competente.</p>
+      </div>
+    </div>
+    <div class="foot-links">
+      <a href="index.html">← Selector de normativas</a>
+      <a href="rebt.html">REBT · baja tensión</a>
+      <a href="cte.html">CTE · código técnico edificación</a>
+    </div>
+  </div>
+  <div class="wrap foot-base">
+    <span>Funciona sin conexión una vez cargado · sin API keys · datos guardados solo en tu navegador.</span>
+    <span>RITE · uso personal</span>
+  </div>
+</footer>
+
+<script src="assets/js/core.js"></script>
+<script src="assets/js/rite-config.js"></script>
+<script src="assets/js/rite-engine.js"></script>
+<script src="assets/js/rite-data.js"></script>
+<script src="assets/js/rite-app.js"></script>
+<script>
+Norma.init({
+  ...RITE_CONFIG,
+  tabs: RITE_CONFIG.tabs.map((t) => ({
+    ...t,
+    mount: t.kind === "mount" ? (panel) => RITE_APP.mount(panel, t.id) : undefined
+  })),
+  onReady: () => {}
+});
+</script>
+</body>
+</html>
